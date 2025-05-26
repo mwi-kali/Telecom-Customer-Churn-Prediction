@@ -1,0 +1,45 @@
+[project]
+name = "telecom-customer-churn-prediction"
+version = "1.0.0"
+description = "Churn models on the IBM Telco customer list and a second model on real Iranian operator data, with SMOTE leakage and contact profit checks."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Sharleen Mwikali Muoki" }]
+dependencies = [
+    "catboost>=1.2",
+    "imbalanced-learn>=0.12",
+    "ipykernel>=6.29",
+    "matplotlib>=3.10",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=2.0",
+    "optuna>=4.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.6",
+    "seaborn>=0.13",
+    "threadpoolctl>=3.5",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0",
+    "ruff>=0.11",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2025-05-25T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S101"]
